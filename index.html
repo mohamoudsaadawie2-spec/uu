@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>المزرعة الذكية | رؤية الفريق</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Poppins;
+background:#050816;
+color:#fff;
+overflow:hidden;
+}
+
+/* BACKGROUND */
+.glow{
+position:fixed;
+width:600px;
+height:600px;
+border-radius:50%;
+filter:blur(140px);
+opacity:.4;
+z-index:-1;
+animation:move 8s infinite alternate;
+}
+
+.glow1{
+background:#00d9ff;
+top:-150px;
+left:-150px;
+}
+
+.glow2{
+background:#8b5cf6;
+bottom:-150px;
+right:-150px;
+}
+
+@keyframes move{
+0%{transform:scale(1);}
+100%{transform:scale(1.4);}
+}
+
+/* NAVBAR */
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:18px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(20px);
+z-index:1000;
+}
+
+nav h1{
+font-family:Orbitron;
+color:#00d9ff;
+}
+
+.menu{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:12px 18px;
+border-radius:30px;
+border:1px solid #00d9ff55;
+background:transparent;
+color:#fff;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+box-shadow:0 0 20px #00d9ff55;
+}
+
+.primary{
+background:#00d9ff;
+color:#000;
+}
+
+/* SECTIONS */
+section{
+position:absolute;
+inset:0;
+top:70px;
+padding:80px 8%;
+overflow:auto;
+display:none;
+background:#050816;
+z-index:1;
+}
+
+section.active{
+display:block;
+z-index:2;
+animation:fade .5s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+/* TITLES */
+.title{
+text-align:center;
+font-size:45px;
+margin-bottom:20px;
+color:#00d9ff;
+font-family:Orbitron;
+}
+
+.support{
+text-align:center;
+color:#cbd5e1;
+margin-bottom:30px;
+line-height:1.8;
+}
+
+/* BOX */
+.box{
+background:rgba(255,255,255,0.05);
+padding:20px;
+border-radius:18px;
+line-height:1.9;
+color:#cbd5e1;
+text-align:center;
+backdrop-filter:blur(20px);
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+}
+
+/* CARDS */
+.card{
+padding:18px;
+border-radius:18px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(20px);
+text-align:center;
+cursor:pointer;
+transition:.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+box-shadow:0 0 25px #00d9ff55;
+}
+
+.avatar{
+width:90px;
+height:90px;
+margin:auto;
+border-radius:50%;
+overflow:hidden;
+border:2px solid #00d9ff;
+}
+
+.avatar img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* MEMORIES */
+.memories{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:15px;
+margin-top:20px;
+}
+
+.memories img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:15px;
+cursor:pointer;
+transition:.3s;
+border:2px solid rgba(255,255,255,0.1);
+}
+
+.memories img:hover{
+transform:scale(1.05);
+box-shadow:0 0 25px #00d9ff66;
+}
+
+/* IMAGE VIEW */
+#imgModal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.9);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+#imgModal img{
+max-width:85%;
+max-height:85%;
+border-radius:15px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+.grid{grid-template-columns:repeat(2,1fr);}
+.memories{grid-template-columns:repeat(2,1fr);}
+}
+
+@media(max-width:500px){
+.grid{grid-template-columns:1fr;}
+.memories{grid-template-columns:1fr;}
+.title{font-size:32px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+<source src="music1.mp3" type="audio/mp3">
+</audio>
+
+<!-- NAVBAR -->
+<nav>
+<h1>المزرعة الذكية</h1>
+
+<div class="menu">
+
+<button class="btn primary" onclick="show('home')">الرئيسية</button>
+<button class="btn" onclick="show('team')">الفريق</button>
+<button class="btn" onclick="show('leaders')">القادة</button>
+<button class="btn" onclick="show('memories')">الذكريات</button>
+<button class="btn" onclick="toggleMusic()">🎵</button>
+
+</div>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+
+<h2 class="title">رؤية الفريق</h2>
+
+<p class="support">مشروع المزرعة الذكية • 30 عضو • رؤية واحدة 🚀</p>
+
+<div class="box">
+شكراً لكل فرد في الفريق ❤️
+<br><br>
+كل شخص فينا كان له دور حقيقي في نجاح المشروع ✨
+سواء بفكرة، تعب، وقت، أو حتى كلمة دعم 🤍
+<br><br>
+المشروع ده مش مجرد شغل جامعة...
+دي رحلة كاملة اتعملت بروح الفريق ❤️
+</div>
+
+<div class="box" style="margin-top:20px;">
+💡 الحلم بدأ بفكرة صغيرة
+<br>
+🚀 وكبر بمجهود كل شخص في الفريق
+<br>
+🤝 والنجاح الحقيقي إننا عملناه سوا
+</div>
+
+</section>
+
+<!-- TEAM -->
+<section id="team">
+
+<h2 class="title">أعضاء الفريق</h2>
+
+<p class="support">كل عضو في الفريق كان سبب في نجاح المشروع بالشكل ده ❤️</p>
+
+<div class="box" style="margin-bottom:25px;">
+النجاح عمره ما بيكون لشخص واحد ✨
+<br>
+كل فرد هنا كان له بصمة حقيقية في الرحلة دي 🚀
+</div>
+
+<div class="grid" id="teamGrid"></div>
+
+</section>
+
+<!-- LEADERS -->
+<section id="leaders">
+
+<h2 class="title">القادة</h2>
+
+<p class="support">القادة كانوا العقل المنظم والقلب الداعم للفريق ❤️</p>
+
+<div class="box" style="margin-bottom:25px;">
+القيادة مش أوامر فقط ✨
+<br>
+القيادة الحقيقية دعم وتشجيع وتحمل مسؤولية 🤝
+</div>
+
+<div class="grid" id="leaderGrid"></div>
+
+</section>
+
+<!-- MEMORIES -->
+<section id="memories">
+
+<h2 class="title">الذكريات ❤️</h2>
+
+<p class="support">
+أجمل اللحظات كانت مع بعض ✨
+<br>
+ضحك، تعب، سهر، وإنجازات مستحيل تتنسي ❤️
+</p>
+
+<div class="memories">
+
+<img src="memories/1.jpg" onclick="openImg(this.src)">
+<img src="memories/2.jpg" onclick="openImg(this.src)">
+<img src="memories/3.jpg" onclick="openImg(this.src)">
+<img src="memories/4.jpg" onclick="openImg(this.src)">
+<img src="memories/5.jpg" onclick="openImg(this.src)">
+<img src="memories/6.jpg" onclick="openImg(this.src)">
+<img src="memories/7.jpg" onclick="openImg(this.src)">
+<img src="memories/8.jpg" onclick="openImg(this.src)">
+<img src="memories/9.jpg" onclick="openImg(this.src)">
+<img src="memories/10.jpg" onclick="openImg(this.src)">
+
+</div>
+
+<div class="box" style="margin-top:25px;">
+كل صورة هنا بتحكي قصة تعب ونجاح ❤️
+<br>
+شكراً لكل شخص كان جزء من الرحلة الجميلة دي ✨
+</div>
+
+</section>
+
+<!-- IMAGE MODAL -->
+<div id="imgModal" onclick="closeImg()">
+<img id="modalImg">
+</div>
+
+<script>
+
+/* NAV */
+function show(id){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+/* MUSIC */
+let music=document.getElementById("music");
+let started=false;
+
+function toggleMusic(){
+music.play();
+started=true;
+}
+
+window.addEventListener("click",()=>{
+if(!started){
+music.play().catch(()=>{});
+started=true;
+}
+});
+
+/* TEAM */
+const teamMembers = [
+["محمد شعبان","2520802"],
+["محمد محمود","2520832"],
+["مروان أحمد","2520876"],
+["يوسف وليد","2521183"],
+["مروان عبد الغفور","2520885"],
+["جنة مصطفى","2520288"],
+["ملك كمال","2520962"],
+["نور محمد","2521056"],
+["مصطفى محمد","2520935"],
+["محمد ماهر","2520826"],
+["محمود سعداوي","2520859"],
+["نورا علاء","2521061"],
+["ندى محمد","2521030"],
+["إيمان أشرف","2520208"],
+["محمود حسام","2520857"],
+["أسماء عبد العزيز","2520162"],
+["أروى أحمد","2520026"],
+["منه رمضان","2520989"],
+["محمود القرش","2520872"],
+["الاء محمد","2520002"],
+["محمد العزيزي","2520767"],
+["نور شوقي","2521053"],
+["محمد مسعد","2520833"],
+["محمد يوسف","2520851"],
+["محمد ناصر","2520839"],
+["عزة ربيع","2520623"],
+["محمود إبراهيم","2550394"],
+["محمد جهين","2521230"],
+["بسمة أحمد","2520242"],
+["عضو 30","0000000"]
+];
+
+/* RENDER TEAM */
+const teamGrid=document.getElementById("teamGrid");
+
+teamMembers.forEach((m,i)=>{
+teamGrid.innerHTML += `
+<div class="card">
+<div class="avatar">
+<img src="team/member${i+1}.jpg" onclick="openImg(this.src)">
+</div>
+
+<h3>${m[0]}</h3>
+<p style="color:#00d9ff;">ID: ${m[1]}</p>
+<p style="font-size:12px;color:#ccc;">مجهود رائع ومساهمة قوية 🚀</p>
+
+</div>
+`;
+});
+
+/* LEADERS */
+const leaders = [
+["محمود سعداوي","قائد 1"],
+["إيمان بلة","قائد 2"],
+["محمد يوسف","قائد 3"],
+["محمد شعبان","قائد 4"]
+];
+
+const leaderGrid=document.getElementById("leaderGrid");
+
+leaders.forEach((l,i)=>{
+leaderGrid.innerHTML += `
+<div class="card">
+<div class="avatar">
+<img src="leaders/${i+1}.jpg" onclick="openImg(this.src)">
+</div>
+
+<h3>${l[0]}</h3>
+<p style="color:#00d9ff;">${l[1]}</p>
+<p style="font-size:12px;color:#ccc;"> شكرا ليكم علي اهتمامكم وربنا يجوزكم❤️</p>
+</div>
+`;
+});
+
+/* IMAGE */
+function openImg(src){
+document.getElementById("imgModal").style.display="flex";
+document.getElementById("modalImg").src=src;
+}
+
+function closeImg(){
+document.getElementById("imgModal").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
